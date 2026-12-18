@@ -18,8 +18,8 @@
 // each person's own login.
 // ============================================================
 window.MEHMAN_CMS_CONFIG = {
-  // TODO: paste the real Sanity project ID here, e.g. "a1b2c3d4"
-  projectId: "",
+  // Sanity project "Mehman Indisk Restaurang" (created 2026-12-18)
+  projectId: "2y11twbv",
   dataset: "production",
   apiVersion: "2024-01-01",
   // Local fallback data, used when Sanity is not connected yet
