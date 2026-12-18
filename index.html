@@ -4,17 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mehman Indisk Restaurang</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<meta name="description" content="Mehman Indisk Restaurang in Sundbyberg, Sweden. Authentic Indian food made from the ground up — daily lunch menu, takeaway, and dinner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="claude:search" content="Restaurant website for Mehman Indisk Restaurang in Sundbyberg, Sweden, in English and Swedish. Shows a Monday to Friday lunch menu with day links, prices, extras, an allergy notice, opening hours and contact details. Styled in dark red and gold. Also known as an Indian restaurant landing page.">
 <style>
-  :root { --red:#5e1414; --red-dark:#3a0c0c; --gold:#e9b44c; --cream:#fbf6ee; --ink:#2b1d17; --muted:#6d5a50; --white:#ffffff; }
+  :root {
+    --red:#5e1414; --red-dark:#3a0c0c; --gold:#e9b44c; --cream:#fbf6ee; --ink:#2b1d17; --muted:#6d5a50; --white:#ffffff;
+    --shadow-sm: 0 4px 12px rgba(43,29,23,.06);
+    --shadow-md: 0 12px 28px rgba(43,29,23,.12);
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --transition: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; scroll-padding-top:80px; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--cream); line-height:1.6; overflow-x:clip; }
+  body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--cream); line-height:1.6; overflow-x:clip; }
   a { color:inherit; text-decoration:none; }
   .container { max-width:1120px; margin:0 auto; padding:0 20px; }
   section { padding:64px 0; }
-  h1,h2,h3 { line-height:1.2; }
-  h2 { font-size:2rem; text-align:center; color:var(--red); margin-bottom:8px; }
+  h1,h2,h3,.day-title { font-family: "Playfair Display", Georgia, serif; line-height:1.2; }
+  h2 { font-size:2.15rem; text-align:center; color:var(--red); margin-bottom:8px; }
   .subtitle { text-align:center; color:var(--muted); margin-bottom:32px; }
 
   /* language switch */
@@ -22,44 +34,54 @@
   html[data-lang="sv"] .en { display:none; }
 
   /* Header */
-  header { background:#b97a2a; color:var(--white); position:sticky; top:0; z-index:10; }
+  header { background:rgba(58,12,12,0.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(233,180,76,0.25); color:var(--white); position:sticky; top:0; z-index:10; }
   .nav { display:flex; align-items:center; justify-content:space-between; height:72px; gap:16px; }
   .brand { display:flex; align-items:center; gap:12px; font-weight:700; color:var(--gold); }
-  .brand small { display:block; font-size:.72rem; letter-spacing:.08em; color:var(--white); font-weight:400; }
-  .logo-img { width:52px; height:52px; border-radius:50%; }
+  .brand > span { color:var(--white); font-size:1.1rem; font-weight:800; letter-spacing:.02em; }
+  .brand small { display:block; font-size:.72rem; letter-spacing:.08em; color:var(--gold); font-weight:600; }
+  .logo-img { width:50px; height:50px; border-radius:50%; object-fit:cover; }
   .nav ul { display:flex; gap:24px; list-style:none; }
+  .nav ul a { color:rgba(255,255,255,0.9); font-weight:600; font-size:.95rem; transition:color var(--transition); position:relative; padding:6px 2px; }
+  .nav ul a::after { content:""; position:absolute; left:0; bottom:0; width:100%; height:2px; background:var(--gold); border-radius:2px; transform:scaleX(0); transform-origin:center; transition:transform var(--transition); }
   .nav ul a:hover { color:var(--gold); }
+  .nav ul a:hover::after { transform:scaleX(1); }
   .right { display:flex; align-items:center; gap:12px; }
-  .lang { display:flex; border:1px solid var(--gold); border-radius:999px; overflow:hidden; }
-  .lang button { background:transparent; color:var(--white); border:0; padding:6px 12px; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; }
+  .lang { display:flex; border:1px solid rgba(233,180,76,0.65); border-radius:999px; overflow:hidden; }
+  .lang button { background:transparent; color:var(--white); border:0; padding:6px 12px; font:inherit; font-size:.82rem; font-weight:700; cursor:pointer; transition:background var(--transition), color var(--transition); }
   .lang button.active { background:var(--gold); color:var(--red-dark); }
-  .call-btn { background:var(--gold); color:var(--red-dark); padding:9px 18px; border-radius:999px; font-weight:700; font-size:.9rem; }
+  .call-btn { background:var(--gold); color:var(--red-dark); padding:9px 18px; border-radius:999px; font-weight:700; font-size:.9rem; transition:transform var(--transition), box-shadow var(--transition); }
+  .call-btn:hover { transform:translateY(-1px); box-shadow:0 4px 12px rgba(233,180,76,0.35); }
 
   /* Hero */
   .hero { position:relative; min-height:600px; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--white);
-    background: linear-gradient(rgba(20,6,6,.55), rgba(20,6,6,.8)), url("img/dish-thali.jpg") center / cover no-repeat; }
+    background: linear-gradient(rgba(20,6,6,.58), rgba(20,6,6,.82)), url("img/dish-thali.jpg") center / cover no-repeat; }
+  .hero-eyebrow { display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
   .hero h1 { font-size:clamp(2.4rem,6vw,4.2rem); margin-bottom:18px; font-weight:800; }
   .hero h1 span { color:var(--gold); }
   .hero p { max-width:640px; margin:0 auto 30px; font-size:1.1rem; opacity:.94; }
   .btn-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  .btn { display:inline-block; padding:12px 24px; border-radius:999px; font-weight:600; border:2px solid var(--gold); }
+  .btn { display:inline-block; padding:12px 24px; border-radius:999px; font-weight:600; border:2px solid var(--gold); transition:transform var(--transition), background var(--transition), box-shadow var(--transition); }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,0.25); }
   .btn.solid { background:var(--gold); color:var(--red-dark); }
   .btn.ghost { color:var(--white); }
+  .btn.ghost:hover { background:rgba(233,180,76,0.14); }
 
   /* Lunch offer */
-  .offer { background:#cc8f3c; color:var(--white); text-align:center; padding:40px 0; }
-  .offer .price { font-size:2.6rem; font-weight:800; color:var(--gold); }
-  .offer p { opacity:.92; }
+  .offer { background:var(--red-dark); color:var(--white); text-align:center; padding:36px 0; border-top:1px solid rgba(233,180,76,0.25); border-bottom:1px solid rgba(233,180,76,0.25); }
+  .offer .price { font-family:"Playfair Display", Georgia, serif; font-size:2.6rem; font-weight:800; color:var(--gold); margin:4px 0; }
+  .offer p { opacity:.9; }
 
   /* Menu */
   .tabs { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:30px; }
-  .tabs a { border:2px solid var(--red); color:var(--red); padding:8px 16px; border-radius:999px; font-weight:600; }
-  .tabs a:hover { background:var(--red); color:var(--white); }
+  .tabs a { border:2px solid var(--red); color:var(--red); padding:8px 16px; border-radius:999px; font-weight:600; transition:background var(--transition), color var(--transition); }
+  .tabs a:hover, .tabs a.active { background:var(--red); color:var(--white); }
   .day-note { text-align:center; color:var(--muted); font-size:.9rem; margin-bottom:26px; }
   .day-title { font-size:1.5rem; color:var(--red); margin:36px 0 16px; border-bottom:2px solid var(--gold); display:inline-block; padding-bottom:4px; scroll-margin-top:90px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr)); gap:18px; }
-  .dish { background:var(--white); border-radius:14px; padding:20px; box-shadow:0 6px 18px rgba(43,29,23,.07); border-left:4px solid var(--gold); overflow:hidden; }
-  .dish-img { width:calc(100% + 40px); margin:-20px -20px 14px; height:170px; object-fit:cover; border-radius:14px 14px 0 0; display:block; }
+  .dish { background:var(--white); border-radius:var(--radius-md); padding:20px; box-shadow:var(--shadow-sm); overflow:hidden; transition:transform var(--transition), box-shadow var(--transition); }
+  .dish:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+  .dish-img { width:calc(100% + 40px); margin:-20px -20px 14px; height:170px; object-fit:cover; border-radius:14px 14px 0 0; display:block; transition:transform 0.4s ease; }
+  .dish:hover .dish-img { transform:scale(1.03); }
   .dish-head { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
   .dish h3 { font-size:1.02rem; color:var(--red); }
   .dish .price { font-weight:700; color:var(--ink); white-space:nowrap; }
@@ -81,7 +103,7 @@
   .notice strong { color:var(--red); }
 
   /* About */
-  .about { background:#b97a2a; color:var(--white); text-align:center; }
+  .about { background:var(--red); color:var(--white); text-align:center; }
   .about h2 { color:var(--gold); }
   .about p { max-width:680px; margin:0 auto; opacity:.93; }
 
@@ -103,42 +125,27 @@
 
   /* Visit */
   .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:22px; max-width:900px; margin:0 auto; }
-  .contact-card { background:var(--white); border-radius:14px; padding:26px; text-align:center; box-shadow:0 6px 18px rgba(43,29,23,.07); }
+  .contact-card { background:var(--white); border-radius:var(--radius-md); padding:28px 24px; text-align:center; box-shadow:var(--shadow-sm); transition:transform var(--transition), box-shadow var(--transition); }
+  .contact-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+  .contact-icon { width:44px; height:44px; border-radius:50%; background:rgba(233,180,76,0.18); color:var(--red); display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px; }
   .contact-card h3 { color:var(--red); margin-bottom:8px; }
   .contact-card p { color:var(--muted); }
 
   /* Footer */
-  footer { background:#5c3d17; color:#d9cbb8; padding:40px 0 22px; font-size:.9rem; }
+  footer { background:var(--red-dark); color:#d9cbb8; padding:44px 0 22px; font-size:.9rem; border-top:3px solid var(--gold); }
   .foot { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
-  footer h4 { color:var(--gold); margin-bottom:8px; }
+  .foot-links { display:flex; flex-direction:column; gap:6px; }
+  .foot-links a:hover { color:var(--gold); }
+  footer h4 { color:var(--gold); margin-bottom:8px; font-family:"Playfair Display", Georgia, serif; font-size:1.05rem; }
   .copy { text-align:center; margin-top:28px; padding-top:16px; border-top:1px solid #4a3c33; font-size:.82rem; }
 
   @media (max-width:720px) {
     .nav ul { display:none; }
     section { padding:48px 0; }
   }
-  /* contrast fixes on amber areas */
-  header .brand { color:#2b1d17; }
-  header .brand small { color:#2b1d17; }
-  .logo-img { border:2px solid #2b1d17; }
-  header .nav ul a { color:#2b1d17; font-weight:600; }
-  header .nav ul a:hover { color:#fff; }
-  .lang { border-color:#2b1d17; }
-  .lang button { color:#2b1d17; }
-  .lang button.active { background:#2b1d17; color:#fff; }
-  .call-btn { background:#2b1d17; color:#fff; }
-  .offer { color:#2b1d17; }
-  .offer .price { color:#2b1d17; }
-  .about h2 { color:#2b1d17; }
-  .about p { color:#2b1d17; }
-  /* header line colours, logo, menu watermark */
-  header .brand small { color:#ffffff; }
-  .logo-img { border:none; }
   #menu { position:relative; overflow:hidden; }
   #menu::before { content:""; position:absolute; inset:0; background:url("img/logo.png") center / 85% no-repeat; opacity:.09; pointer-events:none; }
   #menu .container { position:relative; }
-  header .brand small { color:#ffffff; font-size:.98rem; font-weight:700; letter-spacing:.04em; }
-    header .brand > span { color:#ffffff; font-size:1.1rem; font-weight:800; letter-spacing:.02em; }
   @media (max-width:720px) {
     .nav { gap:8px; height:64px; }
     .brand { gap:8px; min-width:0; }
@@ -151,13 +158,13 @@
     .btn-row .btn { padding:10px 18px; }
   }
   .burger { display:none; background:transparent; border:0; cursor:pointer; padding:8px; flex-direction:column; gap:5px; }
-  .burger span { display:block; width:24px; height:2px; background:#2b1d17; border-radius:2px; }
+  .burger span { display:block; width:24px; height:2px; background:var(--white); border-radius:2px; }
   @media (max-width:720px) {
     .burger { display:flex; }
     header .nav { position:relative; }
-    header .nav nav ul { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; background:#b97a2a; padding:6px 20px 14px; box-shadow:0 10px 20px rgba(0,0,0,.2); }
+    header .nav nav ul { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; background:var(--red-dark); padding:6px 20px 14px; box-shadow:0 10px 20px rgba(0,0,0,.25); border-bottom:1px solid rgba(233,180,76,0.25); }
     header.open .nav nav ul { display:flex; }
-    header .nav nav ul li a { display:block; padding:12px 0; border-bottom:1px solid rgba(43,29,23,.25); }
+    header .nav nav ul li a { display:block; padding:12px 0; border-bottom:1px solid rgba(233,180,76,0.15); }
     header .nav nav ul li:last-child a { border-bottom:0; }
     .hero { min-height:460px; padding:56px 0; }
     .hero p { font-size:1rem; }
@@ -210,6 +217,7 @@
 
 <section id="top" class="hero">
   <div class="container">
+    <span class="hero-eyebrow">Sundbyberg · Götgatan 3</span>
     <h1>Mehman <span>Indisk Restaurang</span></h1>
     <p><span class="en">Indian restaurant in Sundbyberg. All our food is made from the ground up, following good Indian tradition.</span><span class="sv">Indisk restaurang i Sundbyberg. All vår mat lagas från grunden enligt god indisk tradition.</span></p>
     <div class="btn-row">
@@ -233,7 +241,7 @@
     <p class="subtitle"><span class="en">Dishes 1–6 are served every weekday; dishes 7–10 change by day.</span><span class="sv">Rätt 1–6 serveras varje vardag; rätt 7–10 ändras per dag.</span></p>
     <p class="day-note"><span class="en">Lunch includes rice, salad, coffee or tea, soft drink, mineral water and half a naan bread.</span><span class="sv">Lunchen inkluderar ris, sallad, kaffe eller te, läsk, mineralvatten och 1/2 naanbröd.</span></p>
     <nav class="tabs"><a href="#mon"><span class="en">Monday</span><span class="sv">Måndag</span></a><a href="#tue"><span class="en">Tuesday</span><span class="sv">Tisdag</span></a><a href="#wed"><span class="en">Wednesday</span><span class="sv">Onsdag</span></a><a href="#thu"><span class="en">Thursday</span><span class="sv">Torsdag</span></a><a href="#fri"><span class="en">Friday</span><span class="sv">Fredag</span></a></nav>
-    <h3 class="day-title" id="mon"><span class="en">Monday</span><span class="sv">Måndag</span></h3>
+        <h3 class="day-title" id="mon"><span class="en">Monday</span><span class="sv">Måndag</span></h3>
     <div class="grid"><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-butter-masala.jpg" alt="Chicken Tikka Butter Masala">
       <div class="dish-head"><h3>1. <span class="en">Chicken Tikka Butter Masala</span><span class="sv">Kyckling Tikka Butter Masala</span></h3><span class="price">140 kr</span></div>
       <p><span class="en">Marinated and grilled chicken fillet in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingfilé tillagad med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-tandoori.jpg" alt="Tandoori">
@@ -246,7 +254,7 @@
       <div class="dish-head"><h3>5. <span class="en">Chicken Tikka Sizzler</span><span class="sv">Kyckling Tikka Sizzler</span></h3><span class="price">150 kr</span></div>
       <p><span class="en">Marinated chicken fillet grilled in a clay oven.</span><span class="sv">Marinerad kycklingfilé grillad i lerugn.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-thali.jpg" alt="Thali">
       <div class="dish-head"><h3>6. <span class="en">Thali</span><span class="sv">Thalirätter</span></h3><span class="price">150 kr</span></div>
-      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Ej för avhämtning</span></span></article><article class="dish"><img class="dish-img" src="img/dish-mehman-special.jpg" alt="Mehman Special">
+      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Not for takeaway</span></span></article><article class="dish"><img class="dish-img" src="img/dish-mehman-special.jpg" alt="Mehman Special">
       <div class="dish-head"><h3>7. <span class="en">Mehman Special</span><span class="sv">Mehman Special</span></h3><span class="price">140 kr</span></div>
       <p><span class="en">Chicken fillet in cashew sauce with cauliflower and bell pepper.</span><span class="sv">Kycklingfilé tillagad i cashewnötsås, blomkål och paprika.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-chicken-vindaloo.jpg" alt="Chicken Vindaloo">
       <div class="dish-head"><h3>8. <span class="en">Chicken Vindaloo</span><span class="sv">Kyckling Vindaloo</span></h3><span class="price">140 kr</span></div>
@@ -268,7 +276,7 @@
       <div class="dish-head"><h3>5. <span class="en">Chicken Tikka Sizzler</span><span class="sv">Kyckling Tikka Sizzler</span></h3><span class="price">150 kr</span></div>
       <p><span class="en">Marinated chicken fillet grilled in a clay oven.</span><span class="sv">Marinerad kycklingfilé grillad i lerugn.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-thali.jpg" alt="Thali">
       <div class="dish-head"><h3>6. <span class="en">Thali</span><span class="sv">Thalirätter</span></h3><span class="price">150 kr</span></div>
-      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Ej för avhämtning</span></span></article><article class="dish"><img class="dish-img" src="img/dish-chicken-madras.jpg" alt="Chicken Madras">
+      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Not for takeaway</span></span></article><article class="dish"><img class="dish-img" src="img/dish-chicken-madras.jpg" alt="Chicken Madras">
       <div class="dish-head"><h3>7. <span class="en">Chicken Madras</span><span class="sv">Kyckling Madras</span></h3><span class="price">140 kr</span></div>
       <p><span class="en">South Indian chicken curry with coconut and strong spices.</span><span class="sv">Tillagad som sydindisk gryta med kokos och starka kryddor i sås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-paneer-butter.jpg" alt="Paneer Butter">
       <div class="dish-head"><h3>8. <span class="en">Paneer Butter</span><span class="sv">Paneer Butter</span></h3><span class="price">140 kr</span></div>
@@ -290,7 +298,7 @@
       <div class="dish-head"><h3>5. <span class="en">Chicken Tikka Sizzler</span><span class="sv">Kyckling Tikka Sizzler</span></h3><span class="price">150 kr</span></div>
       <p><span class="en">Marinated chicken fillet grilled in a clay oven.</span><span class="sv">Marinerad kycklingfilé grillad i lerugn.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-thali.jpg" alt="Thali">
       <div class="dish-head"><h3>6. <span class="en">Thali</span><span class="sv">Thalirätter</span></h3><span class="price">150 kr</span></div>
-      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Ej för avhämtning</span></span></article><article class="dish"><img class="dish-img" src="img/dish-benaras.jpg" alt="Benaras">
+      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Not for takeaway</span></span></article><article class="dish"><img class="dish-img" src="img/dish-benaras.jpg" alt="Benaras">
       <div class="dish-head"><h3>7. <span class="en">Benaras</span><span class="sv">Benaras</span></h3><span class="price">140 kr</span></div>
       <p><span class="en">Garlic-marinated chicken fillet with chives, mint and cashew sauce.</span><span class="sv">Vitlöksmarinerad kycklingfilé tillagad med gräslök, mynta och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-lamb-sambal.jpg" alt="Lamb Sambal">
       <div class="dish-head"><h3>8. <span class="en">Lamb Sambal</span><span class="sv">Lamm Sambal</span></h3><span class="price">140 kr</span></div>
@@ -312,7 +320,7 @@
       <div class="dish-head"><h3>5. <span class="en">Chicken Tikka Sizzler</span><span class="sv">Kyckling Tikka Sizzler</span></h3><span class="price">150 kr</span></div>
       <p><span class="en">Marinated chicken fillet grilled in a clay oven.</span><span class="sv">Marinerad kycklingfilé grillad i lerugn.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-thali.jpg" alt="Thali">
       <div class="dish-head"><h3>6. <span class="en">Thali</span><span class="sv">Thalirätter</span></h3><span class="price">150 kr</span></div>
-      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Ej för avhämtning</span></span></article><article class="dish"><img class="dish-img" src="img/dish-mehman-special.jpg" alt="Mehman Special">
+      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Not for takeaway</span></span></article><article class="dish"><img class="dish-img" src="img/dish-mehman-special.jpg" alt="Mehman Special">
       <div class="dish-head"><h3>7. <span class="en">Mehman Special</span><span class="sv">Mehman Special</span></h3><span class="price">140 kr</span></div>
       <p><span class="en">Chicken fillet in cashew sauce with cauliflower and bell pepper.</span><span class="sv">Kycklingfilé tillagad i cashewnötsås, blomkål och paprika.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-chicken-vindaloo.jpg" alt="Chicken Vindaloo">
       <div class="dish-head"><h3>8. <span class="en">Chicken Vindaloo</span><span class="sv">Kyckling Vindaloo</span></h3><span class="price">140 kr</span></div>
@@ -334,7 +342,7 @@
       <div class="dish-head"><h3>5. <span class="en">Chicken Tikka Sizzler</span><span class="sv">Kyckling Tikka Sizzler</span></h3><span class="price">150 kr</span></div>
       <p><span class="en">Marinated chicken fillet grilled in a clay oven.</span><span class="sv">Marinerad kycklingfilé grillad i lerugn.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-thali.jpg" alt="Thali">
       <div class="dish-head"><h3>6. <span class="en">Thali</span><span class="sv">Thalirätter</span></h3><span class="price">150 kr</span></div>
-      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Ej för avhämtning</span></span></article><article class="dish"><img class="dish-img" src="img/dish-mehman-special.jpg" alt="Mehman Special">
+      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Not for takeaway</span></span></article><article class="dish"><img class="dish-img" src="img/dish-mehman-special.jpg" alt="Mehman Special">
       <div class="dish-head"><h3>7. <span class="en">Mehman Special</span><span class="sv">Mehman Special</span></h3><span class="price">140 kr</span></div>
       <p><span class="en">Chicken fillet in cashew sauce with cauliflower and bell pepper.</span><span class="sv">Kycklingfilé tillagad i cashewnötsås, blomkål och paprika.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-spinach-dal.jpg" alt="Spinach Dal">
       <div class="dish-head"><h3>8. <span class="en">Spinach Dal</span><span class="sv">Spenat Dal</span></h3><span class="price">140 kr</span></div>
@@ -418,16 +426,19 @@
     <p class="subtitle">Götgatan 3, Sundbyberg</p>
     <div class="contact-grid">
       <div class="contact-card">
+        <div class="contact-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
         <h3><span class="en">Opening hours</span><span class="sv">Öppettider</span></h3>
         <p><span class="en">Mon – Fri: 11:00 – 21:00</span><span class="sv">Mån – Fre: 11:00 – 21:00</span></p>
         <p><span class="en">Sat – Sun: 15:00 – 21:00</span><span class="sv">Lör – Sön: 15:00 – 21:00</span></p>
       </div>
       <div class="contact-card">
+        <div class="contact-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
         <h3><span class="en">Phone</span><span class="sv">Telefon</span></h3>
         <p>Tel: 08-29 49 33</p>
         <p>Mob: 073-901 84 93</p>
       </div>
       <div class="contact-card">
+        <div class="contact-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <h3><span class="en">Email and address</span><span class="sv">E-post och adress</span></h3>
         <p>mehmanrestaurang@gmail.com</p>
         <p>Götgatan 3, Sundbyberg</p>
@@ -442,6 +453,13 @@
       <div>
         <h4>Mehman Indisk Restaurang</h4>
         <p><span class="en">Food for takeaway</span><span class="sv">Mat för avhämtning</span></p>
+      </div>
+      <div class="foot-links">
+        <h4><span class="en">Quick links</span><span class="sv">Snabblänkar</span></h4>
+        <a href="#menu"><span class="en">Menu</span><span class="sv">Meny</span></a>
+        <a href="#extras"><span class="en">Extras</span><span class="sv">Tillägg</span></a>
+        <a href="#about"><span class="en">About</span><span class="sv">Om oss</span></a>
+        <a href="#visit"><span class="en">Visit</span><span class="sv">Besök</span></a>
       </div>
       <div>
         <h4><span class="en">Contact</span><span class="sv">Kontakt</span></h4>
@@ -473,6 +491,12 @@
     document.querySelector('header').classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
   }));
+  const tabs = document.querySelectorAll('.tabs a');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+  }));
+
 
 </script>
 
