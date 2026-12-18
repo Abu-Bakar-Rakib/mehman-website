@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehman Indisk Restaurang</title>
+<meta name="claude:search" content="Restaurant website for Mehman Indisk Restaurang in Sundbyberg, Sweden, in English and Swedish. Shows a Monday to Friday lunch menu with day links, prices, extras, an allergy notice, opening hours and contact details. Styled in dark red and gold. Also known as an Indian restaurant landing page.">
+<style>
+  :root { --red:#5e1414; --red-dark:#3a0c0c; --gold:#e9b44c; --cream:#fbf6ee; --ink:#2b1d17; --muted:#6d5a50; --white:#ffffff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--cream); line-height:1.6; }
+  a { color:inherit; text-decoration:none; }
+  .container { max-width:1120px; margin:0 auto; padding:0 20px; }
+  section { padding:64px 0; }
+  h1,h2,h3 { line-height:1.2; }
+  h2 { font-size:2rem; text-align:center; color:var(--red); margin-bottom:8px; }
+  .subtitle { text-align:center; color:var(--muted); margin-bottom:32px; }
+
+  /* language switch */
+  html[data-lang="en"] .sv { display:none; }
+  html[data-lang="sv"] .en { display:none; }
+
+  /* Header */
+  header { background:#b97a2a; color:var(--white); position:sticky; top:0; z-index:10; }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:72px; gap:16px; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; color:var(--gold); }
+  .brand small { display:block; font-size:.72rem; letter-spacing:.08em; color:var(--white); font-weight:400; }
+  .logo-img { width:52px; height:52px; border-radius:50%; }
+  .nav ul { display:flex; gap:24px; list-style:none; }
+  .nav ul a:hover { color:var(--gold); }
+  .right { display:flex; align-items:center; gap:12px; }
+  .lang { display:flex; border:1px solid var(--gold); border-radius:999px; overflow:hidden; }
+  .lang button { background:transparent; color:var(--white); border:0; padding:6px 12px; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; }
+  .lang button.active { background:var(--gold); color:var(--red-dark); }
+  .call-btn { background:var(--gold); color:var(--red-dark); padding:9px 18px; border-radius:999px; font-weight:700; font-size:.9rem; }
+
+  /* Hero */
+  .hero { position:relative; min-height:600px; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--white);
+    background: linear-gradient(rgba(20,6,6,.55), rgba(20,6,6,.8)), url("img/dish-thali.jpg") center / cover no-repeat; }
+  .hero h1 { font-size:clamp(2.4rem,6vw,4.2rem); margin-bottom:18px; font-weight:800; }
+  .hero h1 span { color:var(--gold); }
+  .hero p { max-width:640px; margin:0 auto 30px; font-size:1.1rem; opacity:.94; }
+  .btn-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 24px; border-radius:999px; font-weight:600; border:2px solid var(--gold); }
+  .btn.solid { background:var(--gold); color:var(--red-dark); }
+  .btn.ghost { color:var(--white); }
+
+  /* Lunch offer */
+  .offer { background:#cc8f3c; color:var(--white); text-align:center; padding:40px 0; }
+  .offer .price { font-size:2.6rem; font-weight:800; color:var(--gold); }
+  .offer p { opacity:.92; }
+
+  /* Menu */
+  .tabs { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:30px; }
+  .tabs a { border:2px solid var(--red); color:var(--red); padding:8px 16px; border-radius:999px; font-weight:600; }
+  .tabs a:hover { background:var(--red); color:var(--white); }
+  .day-note { text-align:center; color:var(--muted); font-size:.9rem; margin-bottom:26px; }
+  .day-title { font-size:1.5rem; color:var(--red); margin:36px 0 16px; border-bottom:2px solid var(--gold); display:inline-block; padding-bottom:4px; scroll-margin-top:90px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:18px; }
+  .dish { background:var(--white); border-radius:14px; padding:20px; box-shadow:0 6px 18px rgba(43,29,23,.07); border-left:4px solid var(--gold); overflow:hidden; }
+  .dish-img { width:calc(100% + 40px); margin:-20px -20px 14px; height:170px; object-fit:cover; border-radius:14px 14px 0 0; display:block; }
+  .dish-head { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .dish h3 { font-size:1.02rem; color:var(--red); }
+  .dish .price { font-weight:700; color:var(--ink); white-space:nowrap; }
+  .dish p { font-size:.92rem; color:var(--muted); margin-top:6px; }
+  .dish .tag { display:inline-block; margin-top:8px; font-size:.75rem; background:#f4e6d0; color:var(--red); padding:2px 8px; border-radius:999px; }
+  .menu-pics { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .menu-pics img { width:100%; height:auto; border-radius:12px; box-shadow:0 6px 18px rgba(43,29,23,.12); }
+
+  /* Extras */
+  .extras { max-width:680px; margin:0 auto; background:var(--white); border-radius:14px; padding:26px 30px; box-shadow:0 6px 18px rgba(43,29,23,.07); }
+  .extras h3 { color:var(--red); margin-bottom:10px; }
+  .extras ul { list-style:none; }
+  .extras li { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed #e6d7c0; }
+  .extras li:last-child { border-bottom:0; }
+  .extras .inc { margin-top:14px; font-size:.92rem; color:var(--muted); }
+
+  /* Allergy notice */
+  .notice { background:#fff7e6; border:1px solid #f0d59a; border-radius:14px; padding:22px 26px; max-width:760px; margin:0 auto; font-size:.97rem; }
+  .notice strong { color:var(--red); }
+
+  /* About */
+  .about { background:#b97a2a; color:var(--white); text-align:center; }
+  .about h2 { color:var(--gold); }
+  .about p { max-width:680px; margin:0 auto; opacity:.93; }
+
+  /* About blog */
+  .blog { max-width: 820px; margin: 28px auto 0; display: grid; gap: 22px; text-align: left; }
+  .post { background: var(--white); color: var(--ink); border-radius: 14px; padding: 26px 30px; box-shadow: 0 6px 18px rgba(43,29,23,.12); }
+  .post h3 { color: var(--red); font-size: 1.3rem; margin-bottom: 10px; }
+  .about .post p { max-width: none; margin: 0 0 12px; text-align: left; }
+  .post p { color: var(--muted); margin-bottom: 12px; }
+  .post-fig { margin-top: 16px; }
+  .post-fig img { width: 100%; height: 260px; object-fit: cover; border-radius: 12px; display: block; }
+  .post-fig figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+  .mission { border-left: 4px solid var(--gold); }
+  #feedback { padding: 56px 0; }
+  .feedback-box { max-width: 720px; margin: 0 auto; background: var(--white); border-radius: 16px; padding: 36px; text-align: center; box-shadow: 0 6px 18px rgba(43,29,23,.07); }
+  .feedback-box h2 { margin-bottom: 12px; }
+  .feedback-box p { color: var(--muted); }
+  .feedback-box a { color: var(--red); font-weight: 700; text-decoration: underline; }
+
+  /* Visit */
+  .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; max-width:900px; margin:0 auto; }
+  .contact-card { background:var(--white); border-radius:14px; padding:26px; text-align:center; box-shadow:0 6px 18px rgba(43,29,23,.07); }
+  .contact-card h3 { color:var(--red); margin-bottom:8px; }
+  .contact-card p { color:var(--muted); }
+
+  /* Footer */
+  footer { background:#5c3d17; color:#d9cbb8; padding:40px 0 22px; font-size:.9rem; }
+  .foot { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  footer h4 { color:var(--gold); margin-bottom:8px; }
+  .copy { text-align:center; margin-top:28px; padding-top:16px; border-top:1px solid #4a3c33; font-size:.82rem; }
+
+  @media (max-width:720px) {
+    .nav ul { display:none; }
+    section { padding:48px 0; }
+  }
+  /* contrast fixes on amber areas */
+  header .brand { color:#2b1d17; }
+  header .brand small { color:#2b1d17; }
+  .logo-img { border:2px solid #2b1d17; }
+  header .nav ul a { color:#2b1d17; font-weight:600; }
+  header .nav ul a:hover { color:#fff; }
+  .lang { border-color:#2b1d17; }
+  .lang button { color:#2b1d17; }
+  .lang button.active { background:#2b1d17; color:#fff; }
+  .call-btn { background:#2b1d17; color:#fff; }
+  .offer { color:#2b1d17; }
+  .offer .price { color:#2b1d17; }
+  .about h2 { color:#2b1d17; }
+  .about p { color:#2b1d17; }
+  /* header line colours, logo, menu watermark */
+  header .brand small { color:#ffffff; }
+  .logo-img { border:none; }
+  #menu { position:relative; overflow:hidden; }
+  #menu::before { content:""; position:absolute; inset:0; background:url("img/logo.png") center / 85% no-repeat; opacity:.09; pointer-events:none; }
+  #menu .container { position:relative; }
+  header .brand small { color:#ffffff; font-size:.98rem; font-weight:700; letter-spacing:.04em; }
+    header .brand > span { color:#ffffff; font-size:1.1rem; font-weight:800; letter-spacing:.02em; }
+  @media (max-width:720px) {
+    .nav { gap:8px; height:64px; }
+    .brand { gap:8px; min-width:0; }
+    .brand > span { font-size:.95rem !important; line-height:1.15; }
+    .brand small { font-size:.6rem !important; letter-spacing:.02em; line-height:1.2; }
+    .logo-img { width:40px; height:40px; }
+    .right { gap:6px; }
+    .lang button { padding:5px 8px; font-size:.78rem; }
+    .call-btn { white-space:nowrap; padding:8px 12px; font-size:.8rem; }
+    .btn-row .btn { padding:10px 18px; }
+  }
+  .burger { display:none; background:transparent; border:0; cursor:pointer; padding:8px; flex-direction:column; gap:5px; }
+  .burger span { display:block; width:24px; height:2px; background:#2b1d17; border-radius:2px; }
+  @media (max-width:720px) {
+    .burger { display:flex; }
+    header .nav { position:relative; }
+    header .nav nav ul { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; background:#b97a2a; padding:6px 20px 14px; box-shadow:0 10px 20px rgba(0,0,0,.2); }
+    header.open .nav nav ul { display:flex; }
+    header .nav nav ul li a { display:block; padding:12px 0; border-bottom:1px solid rgba(43,29,23,.25); }
+    header .nav nav ul li:last-child a { border-bottom:0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="brand">
+      <img src="img/logo.png" alt="Mehman Indisk Restaurang logo" class="logo-img">
+      <span>MEHMAN<small>INDISK RESTAURANG</small></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#top"><span class="en">Home</span><span class="sv">Hem</span></a></li>
+        <li><a href="#menu"><span class="en">Menu</span><span class="sv">Meny</span></a></li>
+        <li><a href="#extras"><span class="en">Extras</span><span class="sv">Tillägg</span></a></li>
+        <li><a href="#about"><span class="en">About</span><span class="sv">Om oss</span></a></li>
+        <li><a href="#visit"><span class="en">Visit</span><span class="sv">Besök</span></a></li>
+      </ul>
+    </nav>
+    <div class="right">
+      <button type="button" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-setlang="en" class="active">EN</button>
+        <button type="button" data-setlang="sv">SV</button>
+      </div>
+      <a href="tel:+468294933" class="call-btn"><span class="en">Call us</span><span class="sv">Ring oss</span></a>
+    </div>
+  </div>
+</header>
+
+<section id="top" class="hero">
+  <div class="container">
+    <h1>Mehman <span>Indisk Restaurang</span></h1>
+    <p><span class="en">Indian restaurant in Sundbyberg. All our food is made from the ground up, following good Indian tradition.</span><span class="sv">Indisk restaurang i Sundbyberg. All vår mat lagas från grunden enligt god indisk tradition.</span></p>
+    <div class="btn-row">
+      <a href="#menu" class="btn solid"><span class="en">View the menu</span><span class="sv">Se menyn</span></a>
+      <a href="#visit" class="btn ghost"><span class="en">Opening hours</span><span class="sv">Öppettider</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="offer">
+  <div class="container">
+    <div><span class="en">Dagens Lunch (Daily Lunch) from</span><span class="sv">Dagens lunch från</span></div>
+    <div class="price">130 kr</div>
+    <p><span class="en">Monday to Friday, 11:00 – 15:00</span><span class="sv">Måndag till fredag, 11:00 – 15:00</span></p>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="container">
+    <h2><span class="en">Lunch Menu</span><span class="sv">Lunchmeny</span></h2>
+    <p class="subtitle"><span class="en">Dishes 1–6 are served every weekday; dishes 7–10 change by day.</span><span class="sv">Rätt 1–6 serveras varje vardag; rätt 7–10 ändras per dag.</span></p>
+    <p class="day-note"><span class="en">Lunch includes rice, salad, coffee or tea, soft drink, mineral water and half a naan bread.</span><span class="sv">Lunchen inkluderar ris, sallad, kaffe eller te, läsk, mineralvatten och 1/2 naanbröd.</span></p>
+    <nav class="tabs"><a href="#mon"><span class="en">Monday</span><span class="sv">Måndag</span></a><a href="#tue"><span class="en">Tuesday</span><span class="sv">Tisdag</span></a><a href="#wed"><span class="en">Wednesday</span><span class="sv">Onsdag</span></a><a href="#thu"><span class="en">Thursday</span><span class="sv">Torsdag</span></a><a href="#fri"><span class="en">Friday</span><span class="sv">Fredag</span></a></nav>
+    <h3 class="day-title" id="mon"><span class="en">Monday</span><span class="sv">Måndag</span></h3>
+    <div class="grid"><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-butter-masala.jpg" alt="Chicken Tikka Butter Masala">
+      <div class="dish-head"><h3>1. <span class="en">Chicken Tikka Butter Masala</span><span class="sv">Kyckling Tikka Butter Masala</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Marinated and grilled chicken fillet in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingfilé tillagad med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-tandoori.jpg" alt="Tandoori">
+      <div class="dish-head"><h3>2. <span class="en">Tandoori</span><span class="sv">Tandoori</span></h3><span class="price">130 kr</span></div>
+      <p><span class="en">Marinated and grilled chicken drumstick in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingklubba med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-karai-chicken-lamb-beef.jpg" alt="Karai Chicken, Lamb or Beef">
+      <div class="dish-head"><h3>3. <span class="en">Karai Chicken, Lamb or Beef</span><span class="sv">Karai Kyckling, Lamm eller Biff</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">With bell pepper, onion, green chili, tomato and fresh coriander.</span><span class="sv">Tillagad med paprika, lök, grön chili, tomat och färsk koriander.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-palak-paneer.jpg" alt="Palak Paneer">
+      <div class="dish-head"><h3>4. <span class="en">Palak Paneer</span><span class="sv">Palak Paneer</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Fresh cheese and spinach cooked in tomato and Indian special sauce.</span><span class="sv">Färskost och bladspenat lagad i tomat- och indisk specialsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-sizzler.jpg" alt="Chicken Tikka Sizzler">
+      <div class="dish-head"><h3>5. <span class="en">Chicken Tikka Sizzler</span><span class="sv">Kyckling Tikka Sizzler</span></h3><span class="price">150 kr</span></div>
+      <p><span class="en">Marinated chicken fillet grilled in a clay oven.</span><span class="sv">Marinerad kycklingfilé grillad i lerugn.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-thali.jpg" alt="Thali">
+      <div class="dish-head"><h3>6. <span class="en">Thali</span><span class="sv">Thalirätter</span></h3><span class="price">150 kr</span></div>
+      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Ej för avhämtning</span></span></article><article class="dish"><img class="dish-img" src="img/dish-mehman-special.jpg" alt="Mehman Special">
+      <div class="dish-head"><h3>7. <span class="en">Mehman Special</span><span class="sv">Mehman Special</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Chicken fillet in cashew sauce with cauliflower and bell pepper.</span><span class="sv">Kycklingfilé tillagad i cashewnötsås, blomkål och paprika.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-chicken-vindaloo.jpg" alt="Chicken Vindaloo">
+      <div class="dish-head"><h3>8. <span class="en">Chicken Vindaloo</span><span class="sv">Kyckling Vindaloo</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Extra hot South Indian chicken curry.</span><span class="sv">Tillagad som extra stark sydindisk kycklinggryta.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-paneer-jalfrezi.jpg" alt="Paneer Jalfrezi">
+      <div class="dish-head"><h3>9. <span class="en">Paneer Jalfrezi</span><span class="sv">Paneer Jalfrezi</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Cheese, bell pepper, broccoli, smoked onion, garlic and green chili sauce.</span><span class="sv">Färskost, paprika, broccoli, smörstekt lök, vitlök och grön chilisås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-poke-bowl-salad.jpg" alt="Poké Bowl Salad">
+      <div class="dish-head"><h3>10. <span class="en">Poké Bowl Salad</span><span class="sv">Poké Bowl Sallad</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Beans, lentils, salad, chicken fillet, sauces and dressings.</span><span class="sv">Bönor, linser, sallad, kycklingfilé, såser och dressingar.</span></p></article></div>
+    <h3 class="day-title" id="tue"><span class="en">Tuesday</span><span class="sv">Tisdag</span></h3>
+    <div class="grid"><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-butter-masala.jpg" alt="Chicken Tikka Butter Masala">
+      <div class="dish-head"><h3>1. <span class="en">Chicken Tikka Butter Masala</span><span class="sv">Kyckling Tikka Butter Masala</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Marinated and grilled chicken fillet in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingfilé tillagad med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-tandoori.jpg" alt="Tandoori">
+      <div class="dish-head"><h3>2. <span class="en">Tandoori</span><span class="sv">Tandoori</span></h3><span class="price">130 kr</span></div>
+      <p><span class="en">Marinated and grilled chicken drumstick in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingklubba med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-karai-chicken-lamb-beef.jpg" alt="Karai Chicken, Lamb or Beef">
+      <div class="dish-head"><h3>3. <span class="en">Karai Chicken, Lamb or Beef</span><span class="sv">Karai Kyckling, Lamm eller Biff</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">With bell pepper, onion, green chili, tomato and fresh coriander.</span><span class="sv">Tillagad med paprika, lök, grön chili, tomat och färsk koriander.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-palak-paneer.jpg" alt="Palak Paneer">
+      <div class="dish-head"><h3>4. <span class="en">Palak Paneer</span><span class="sv">Palak Paneer</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Fresh cheese and spinach cooked in tomato and Indian special sauce.</span><span class="sv">Färskost och bladspenat lagad i tomat- och indisk specialsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-sizzler.jpg" alt="Chicken Tikka Sizzler">
+      <div class="dish-head"><h3>5. <span class="en">Chicken Tikka Sizzler</span><span class="sv">Kyckling Tikka Sizzler</span></h3><span class="price">150 kr</span></div>
+      <p><span class="en">Marinated chicken fillet grilled in a clay oven.</span><span class="sv">Marinerad kycklingfilé grillad i lerugn.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-thali.jpg" alt="Thali">
+      <div class="dish-head"><h3>6. <span class="en">Thali</span><span class="sv">Thalirätter</span></h3><span class="price">150 kr</span></div>
+      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Ej för avhämtning</span></span></article><article class="dish"><img class="dish-img" src="img/dish-chicken-madras.jpg" alt="Chicken Madras">
+      <div class="dish-head"><h3>7. <span class="en">Chicken Madras</span><span class="sv">Kyckling Madras</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">South Indian chicken curry with coconut and strong spices.</span><span class="sv">Tillagad som sydindisk gryta med kokos och starka kryddor i sås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-paneer-butter.jpg" alt="Paneer Butter">
+      <div class="dish-head"><h3>8. <span class="en">Paneer Butter</span><span class="sv">Paneer Butter</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Fresh cheese in creamy tomato sauce with Indian special sauce.</span><span class="sv">Färskost i gräddig tomatsås tillagad med indisk specialsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-dal-makhani.jpg" alt="Dal Makhani">
+      <div class="dish-head"><h3>9. <span class="en">Dal Makhani</span><span class="sv">Dal Makhani</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Mixed lentils and beans in tomato sauce.</span><span class="sv">Blandade linser och bönor i tomatsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-poke-bowl-salad.jpg" alt="Poké Bowl Salad">
+      <div class="dish-head"><h3>10. <span class="en">Poké Bowl Salad</span><span class="sv">Poké Bowl Sallad</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Beans, lentils, salad, chicken fillet, sauces and dressings.</span><span class="sv">Bönor, linser, sallad, kycklingfilé, såser och dressingar.</span></p></article></div>
+    <h3 class="day-title" id="wed"><span class="en">Wednesday</span><span class="sv">Onsdag</span></h3>
+    <div class="grid"><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-butter-masala.jpg" alt="Chicken Tikka Butter Masala">
+      <div class="dish-head"><h3>1. <span class="en">Chicken Tikka Butter Masala</span><span class="sv">Kyckling Tikka Butter Masala</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Marinated and grilled chicken fillet in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingfilé tillagad med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-tandoori.jpg" alt="Tandoori">
+      <div class="dish-head"><h3>2. <span class="en">Tandoori</span><span class="sv">Tandoori</span></h3><span class="price">130 kr</span></div>
+      <p><span class="en">Marinated and grilled chicken drumstick in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingklubba med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-karai-chicken-lamb-beef.jpg" alt="Karai Chicken, Lamb or Beef">
+      <div class="dish-head"><h3>3. <span class="en">Karai Chicken, Lamb or Beef</span><span class="sv">Karai Kyckling, Lamm eller Biff</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">With bell pepper, onion, green chili, tomato and fresh coriander.</span><span class="sv">Tillagad med paprika, lök, grön chili, tomat och färsk koriander.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-palak-paneer.jpg" alt="Palak Paneer">
+      <div class="dish-head"><h3>4. <span class="en">Palak Paneer</span><span class="sv">Palak Paneer</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Fresh cheese and spinach cooked in tomato and Indian special sauce.</span><span class="sv">Färskost och bladspenat lagad i tomat- och indisk specialsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-sizzler.jpg" alt="Chicken Tikka Sizzler">
+      <div class="dish-head"><h3>5. <span class="en">Chicken Tikka Sizzler</span><span class="sv">Kyckling Tikka Sizzler</span></h3><span class="price">150 kr</span></div>
+      <p><span class="en">Marinated chicken fillet grilled in a clay oven.</span><span class="sv">Marinerad kycklingfilé grillad i lerugn.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-thali.jpg" alt="Thali">
+      <div class="dish-head"><h3>6. <span class="en">Thali</span><span class="sv">Thalirätter</span></h3><span class="price">150 kr</span></div>
+      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Ej för avhämtning</span></span></article><article class="dish"><img class="dish-img" src="img/dish-benaras.jpg" alt="Benaras">
+      <div class="dish-head"><h3>7. <span class="en">Benaras</span><span class="sv">Benaras</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Garlic-marinated chicken fillet with chives, mint and cashew sauce.</span><span class="sv">Vitlöksmarinerad kycklingfilé tillagad med gräslök, mynta och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-lamb-sambal.jpg" alt="Lamb Sambal">
+      <div class="dish-head"><h3>8. <span class="en">Lamb Sambal</span><span class="sv">Lamm Sambal</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Lamb in a strong sambal-spiced sauce.</span><span class="sv">Tillagad med stark sambalsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-chicken-korma.jpg" alt="Chicken Korma">
+      <div class="dish-head"><h3>9. <span class="en">Chicken Korma</span><span class="sv">Kyckling Korma</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">With yoghurt, cream, coconut and spices in cashew sauce.</span><span class="sv">Tillagad med yoghurt, russin, kokos och kryddor i cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-poke-bowl-salad.jpg" alt="Poké Bowl Salad">
+      <div class="dish-head"><h3>10. <span class="en">Poké Bowl Salad</span><span class="sv">Poké Bowl Sallad</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Beans, lentils, salad, chicken fillet, sauces and dressings.</span><span class="sv">Bönor, linser, sallad, kycklingfilé, såser och dressingar.</span></p></article></div>
+    <h3 class="day-title" id="thu"><span class="en">Thursday</span><span class="sv">Torsdag</span></h3>
+    <div class="grid"><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-butter-masala.jpg" alt="Chicken Tikka Butter Masala">
+      <div class="dish-head"><h3>1. <span class="en">Chicken Tikka Butter Masala</span><span class="sv">Kyckling Tikka Butter Masala</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Marinated and grilled chicken fillet in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingfilé tillagad med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-tandoori.jpg" alt="Tandoori">
+      <div class="dish-head"><h3>2. <span class="en">Tandoori</span><span class="sv">Tandoori</span></h3><span class="price">130 kr</span></div>
+      <p><span class="en">Marinated and grilled chicken drumstick in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingklubba med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-karai-chicken-lamb-beef.jpg" alt="Karai Chicken, Lamb or Beef">
+      <div class="dish-head"><h3>3. <span class="en">Karai Chicken, Lamb or Beef</span><span class="sv">Karai Kyckling, Lamm eller Biff</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">With bell pepper, onion, green chili, tomato and fresh coriander.</span><span class="sv">Tillagad med paprika, lök, grön chili, tomat och färsk koriander.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-palak-paneer.jpg" alt="Palak Paneer">
+      <div class="dish-head"><h3>4. <span class="en">Palak Paneer</span><span class="sv">Palak Paneer</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Fresh cheese and spinach cooked in tomato and Indian special sauce.</span><span class="sv">Färskost och bladspenat lagad i tomat- och indisk specialsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-sizzler.jpg" alt="Chicken Tikka Sizzler">
+      <div class="dish-head"><h3>5. <span class="en">Chicken Tikka Sizzler</span><span class="sv">Kyckling Tikka Sizzler</span></h3><span class="price">150 kr</span></div>
+      <p><span class="en">Marinated chicken fillet grilled in a clay oven.</span><span class="sv">Marinerad kycklingfilé grillad i lerugn.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-thali.jpg" alt="Thali">
+      <div class="dish-head"><h3>6. <span class="en">Thali</span><span class="sv">Thalirätter</span></h3><span class="price">150 kr</span></div>
+      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Ej för avhämtning</span></span></article><article class="dish"><img class="dish-img" src="img/dish-mehman-special.jpg" alt="Mehman Special">
+      <div class="dish-head"><h3>7. <span class="en">Mehman Special</span><span class="sv">Mehman Special</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Chicken fillet in cashew sauce with cauliflower and bell pepper.</span><span class="sv">Kycklingfilé tillagad i cashewnötsås, blomkål och paprika.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-chicken-vindaloo.jpg" alt="Chicken Vindaloo">
+      <div class="dish-head"><h3>8. <span class="en">Chicken Vindaloo</span><span class="sv">Kyckling Vindaloo</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Extra hot South Indian chicken curry.</span><span class="sv">Tillagad som extra stark sydindisk kycklinggryta.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-paneer-jalfrezi.jpg" alt="Paneer Jalfrezi">
+      <div class="dish-head"><h3>9. <span class="en">Paneer Jalfrezi</span><span class="sv">Paneer Jalfrezi</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Cheese, bell pepper, broccoli, smoked onion, garlic and green chili sauce.</span><span class="sv">Färskost, paprika, broccoli, smörstekt lök, vitlök och grön chilisås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-poke-bowl-salad.jpg" alt="Poké Bowl Salad">
+      <div class="dish-head"><h3>10. <span class="en">Poké Bowl Salad</span><span class="sv">Poké Bowl Sallad</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Beans, lentils, salad, chicken fillet, sauces and dressings.</span><span class="sv">Bönor, linser, sallad, kycklingfilé, såser och dressingar.</span></p></article></div>
+    <h3 class="day-title" id="fri"><span class="en">Friday</span><span class="sv">Fredag</span></h3>
+    <div class="grid"><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-butter-masala.jpg" alt="Chicken Tikka Butter Masala">
+      <div class="dish-head"><h3>1. <span class="en">Chicken Tikka Butter Masala</span><span class="sv">Kyckling Tikka Butter Masala</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Marinated and grilled chicken fillet in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingfilé tillagad med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-tandoori.jpg" alt="Tandoori">
+      <div class="dish-head"><h3>2. <span class="en">Tandoori</span><span class="sv">Tandoori</span></h3><span class="price">130 kr</span></div>
+      <p><span class="en">Marinated and grilled chicken drumstick in tomato and cashew sauce.</span><span class="sv">Marinerad och grillad kycklingklubba med tomat och cashewnötsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-karai-chicken-lamb-beef.jpg" alt="Karai Chicken, Lamb or Beef">
+      <div class="dish-head"><h3>3. <span class="en">Karai Chicken, Lamb or Beef</span><span class="sv">Karai Kyckling, Lamm eller Biff</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">With bell pepper, onion, green chili, tomato and fresh coriander.</span><span class="sv">Tillagad med paprika, lök, grön chili, tomat och färsk koriander.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-palak-paneer.jpg" alt="Palak Paneer">
+      <div class="dish-head"><h3>4. <span class="en">Palak Paneer</span><span class="sv">Palak Paneer</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Fresh cheese and spinach cooked in tomato and Indian special sauce.</span><span class="sv">Färskost och bladspenat lagad i tomat- och indisk specialsås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-chicken-tikka-sizzler.jpg" alt="Chicken Tikka Sizzler">
+      <div class="dish-head"><h3>5. <span class="en">Chicken Tikka Sizzler</span><span class="sv">Kyckling Tikka Sizzler</span></h3><span class="price">150 kr</span></div>
+      <p><span class="en">Marinated chicken fillet grilled in a clay oven.</span><span class="sv">Marinerad kycklingfilé grillad i lerugn.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-thali.jpg" alt="Thali">
+      <div class="dish-head"><h3>6. <span class="en">Thali</span><span class="sv">Thalirätter</span></h3><span class="price">150 kr</span></div>
+      <p><span class="en">Two small dishes: choose any 1 to 4.</span><span class="sv">Två smårätter: välj mellan 1 till 4.</span></p><span class="tag"><span class="en">Not for takeaway</span><span class="sv">Ej för avhämtning</span></span></article><article class="dish"><img class="dish-img" src="img/dish-mehman-special.jpg" alt="Mehman Special">
+      <div class="dish-head"><h3>7. <span class="en">Mehman Special</span><span class="sv">Mehman Special</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Chicken fillet in cashew sauce with cauliflower and bell pepper.</span><span class="sv">Kycklingfilé tillagad i cashewnötsås, blomkål och paprika.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-spinach-dal.jpg" alt="Spinach Dal">
+      <div class="dish-head"><h3>8. <span class="en">Spinach Dal</span><span class="sv">Spenat Dal</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Chopped spinach with lentils and tomato in curry sauce.</span><span class="sv">Hackad spenat med linser och tomat i currysås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-lamb-sambal.jpg" alt="Lamb Sambal">
+      <div class="dish-head"><h3>9. <span class="en">Lamb Sambal</span><span class="sv">Lamm Sambal</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Lamb in a strong sambal-spiced sauce.</span><span class="sv">Tillagad med stark sambalkryddad sås.</span></p></article><article class="dish"><img class="dish-img" src="img/dish-poke-bowl-salad.jpg" alt="Poké Bowl Salad">
+      <div class="dish-head"><h3>10. <span class="en">Poké Bowl Salad</span><span class="sv">Poké Bowl Sallad</span></h3><span class="price">140 kr</span></div>
+      <p><span class="en">Beans, lentils, salad, chicken fillet, sauces and dressings.</span><span class="sv">Bönor, linser, sallad, kycklingfilé, såser och dressingar.</span></p></article></div>
+  </div>
+</section>
+
+<section id="printed-menu">
+  <div class="container">
+    <h2><span class="en">Our Printed Menu</span><span class="sv">Vår tryckta meny</span></h2>
+    <p class="subtitle"><span class="en">The menu as it appears on our printed sheets.</span><span class="sv">Menyn så som den ser ut på våra tryckta blad.</span></p>
+    <div class="menu-pics">
+      <a href="img/menu-mon-wed.jpg"><img src="img/menu-mon-wed.jpg" alt="Printed menu, Monday to Wednesday"></a>
+      <a href="img/menu-thu-fri.jpg"><img src="img/menu-thu-fri.jpg" alt="Printed menu, Thursday and Friday"></a>
+      <a href="img/menu-cover.jpg"><img src="img/menu-cover.jpg" alt="Restaurant cover page"></a>
+    </div>
+  </div>
+</section>
+
+<section id="extras">
+  <div class="container">
+    <h2><span class="en">Extras</span><span class="sv">Tillägg</span></h2>
+    <p class="subtitle"><span class="en">Add more bread to any meal.</span><span class="sv">Lägg till extra bröd till valfri måltid.</span></p>
+    <div class="extras">
+      <h3><span class="en">Extra bread</span><span class="sv">Extra bröd</span></h3>
+      <ul>
+        <li><span><span class="en">Extra naan</span><span class="sv">Extra naan</span></span><span>15 kr</span></li>
+        <li><span><span class="en">Extra garlic naan (vitlöksnaan)</span><span class="sv">Extra vitlöksnaan</span></span><span>20 kr</span></li>
+        <li><span><span class="en">Extra sweet naan (sötnaan)</span><span class="sv">Extra sötnaan</span></span><span>30 kr</span></li>
+      </ul>
+      <p class="inc"><span class="en">Lunch already includes half a naan bread.</span><span class="sv">Lunchen innehåller redan ett halvt naanbröd.</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="notice">
+      <strong><span class="en">Allergies and dietary needs:</span><span class="sv">Allergier och kostbehov:</span></strong> <span class="en">Please speak to our staff if you have any allergies or dietary preferences. Some of our dishes may contain milk and nuts, and traces of these may be found across the whole menu. We are happy to help you find something that suits you.</span><span class="sv">Tala gärna med personalen om du har några allergier eller matpreferenser. Våra maträtter kan innehålla mjölk och nötter, och spår av dessa kan förekomma i hela menyn. Fråga oss gärna så hjälper vi dig att hitta något som passar.</span>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="container">
+    <h2><span class="en">About Us</span><span class="sv">Om oss</span></h2>
+    <div class="blog">
+      <article class="post">
+        <h3><span class="en">Our story</span><span class="sv">Vår historia</span></h3>
+        <p><span class="en">Mehman Indisk Restaurang serves Indian food made from the ground up in Sundbyberg, following good Indian tradition. Every order is cooked fresh, whether you eat in or take it away.</span><span class="sv">Mehman Indisk Restaurang serverar indisk mat som lagas från grunden i Sundbyberg, enligt god indisk tradition. Varje beställning lagas färskt, oavsett om du äter här eller tar med dig maten.</span></p>
+        <p><span class="en">Our lunch menu changes by day, so there is always something new to try. Come and see what this week's dishes are.</span><span class="sv">Vår lunchmeny ändras per dag, så det finns alltid något nytt att prova. Kom och se veckans rätter.</span></p>
+        <figure class="post-fig">
+          <img src="img/dish-tandoori.jpg" alt="Tandoori chicken on a sizzler">
+          <figcaption><span class="en">Illustration</span><span class="sv">Illustration</span></figcaption>
+        </figure>
+      </article>
+      <article class="post mission">
+        <h3><span class="en">Our mission</span><span class="sv">Vårt uppdrag</span></h3>
+        <p><span class="en">To serve honest, freshly cooked Indian food, to make every guest feel welcome, and to help anyone with allergies or dietary needs find something that suits them.</span><span class="sv">Att servera ärlig, färskt lagad indisk mat, att få varje gäst att känna sig välkommen och att hjälpa alla med allergier eller kostbehov att hitta något som passar dem.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="container">
+    <div class="feedback-box">
+      <h2><span class="en">Feedback</span><span class="sv">Synpunkter</span></h2>
+      <p><span class="en">Tell us what you think about our food and service. Email us at</span><span class="sv">Berätta vad du tycker om maten och servicen. Mejla oss på</span> <a href="mailto:mehmanrestaurang@gmail.com">mehmanrestaurang@gmail.com</a> <span class="en">or call 08-29 49 33.</span><span class="sv">eller ring 08-29 49 33.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="container">
+    <h2><span class="en">Visit Us</span><span class="sv">Besök oss</span></h2>
+    <p class="subtitle">Götgatan 3, Sundbyberg</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3><span class="en">Opening hours</span><span class="sv">Öppettider</span></h3>
+        <p><span class="en">Mon – Fri: 11:00 – 21:00</span><span class="sv">Mån – Fre: 11:00 – 21:00</span></p>
+        <p><span class="en">Sat – Sun: 15:00 – 21:00</span><span class="sv">Lör – Sön: 15:00 – 21:00</span></p>
+      </div>
+      <div class="contact-card">
+        <h3><span class="en">Phone</span><span class="sv">Telefon</span></h3>
+        <p>Tel: 08-29 49 33</p>
+        <p>Mob: 073-901 84 93</p>
+      </div>
+      <div class="contact-card">
+        <h3><span class="en">Email and address</span><span class="sv">E-post och adress</span></h3>
+        <p>mehmanrestaurang@gmail.com</p>
+        <p>Götgatan 3, Sundbyberg</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <h4>Mehman Indisk Restaurang</h4>
+        <p><span class="en">Food for takeaway</span><span class="sv">Mat för avhämtning</span></p>
+      </div>
+      <div>
+        <h4><span class="en">Contact</span><span class="sv">Kontakt</span></h4>
+        <p>Götgatan 3, Sundbyberg</p>
+        <p>08-29 49 33 · 073-901 84 93</p>
+      </div>
+    </div>
+    <div class="copy">© Mehman Indisk Restaurang. <span class="en">All rights reserved.</span><span class="sv">Alla rättigheter förbehållna.</span></div>
+  </div>
+</footer>
+
+<script>
+  function setLang(l) {
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-setlang]').forEach(b => b.classList.toggle('active', b.dataset.setlang === l));
+    try { localStorage.setItem('site-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('[data-setlang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setlang)));
+  let saved = null;
+  try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+  setLang(saved === 'sv' ? 'sv' : 'en');
+  const burger = document.querySelector('.burger');
+  burger.addEventListener('click', () => {
+    const open = document.querySelector('header').classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('header nav a').forEach(a => a.addEventListener('click', () => {
+    document.querySelector('header').classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+</script>
+
+</body>
+</html>
